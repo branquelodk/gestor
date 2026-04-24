@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moraes Gestor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg1:#0d1117;--bg2:#161b27;--bg3:#1c2333;--bg4:#212840;
+  --blue:#4f8ef7;--cyan:#00d4ff;--green:#22c55e;--green2:#10b981;
+  --purple:#7c3aed;--purple2:#a855f7;--red:#ef4444;--orange:#f59e0b;
+  --teal:#14b8a6;--pink:#ec4899;
+  --text1:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:#1e2d40;--border2:#2d3748;
+  --sidebar:200px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg1);color:var(--text1);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+
+/* TOPBAR */
+.topbar{
+  height:48px;background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;z-index:100;
+}
+.logo-area{display:flex;align-items:center;gap:8px;width:var(--sidebar);flex-shrink:0;}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#3b82f6,#7c3aed);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+.logo-text{font-size:13px;font-weight:700;color:var(--text1);}
+.topbar-mid{flex:1;display:flex;align-items:center;gap:8px;}
+.panel-badge{font-size:11px;color:var(--text3);}
+.renovar-btn{font-size:11px;color:var(--green);font-weight:500;cursor:pointer;text-decoration:none;}
+.topbar-right{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.top-icon-btn{
+  width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;border:none;position:relative;transition:opacity .2s;
+}
+.top-icon-btn:hover{opacity:.8;}
+.top-icon-btn.red{background:#dc2626;}
+.top-icon-btn.green{background:#16a34a;}
+.top-icon-btn.blue{background:#2563eb;}
+.top-icon-btn.bell{background:var(--bg3);border:1px solid var(--border);}
+.notif-badge{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:10px;padding:1px 4px;min-width:14px;text-align:center;}
+.vencimento-area{background:var(--blue);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:600;cursor:pointer; text-align: center;}
+.user-area{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.user-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.user-info{text-align:right;}
+.user-name{font-size:12px;font-weight:600;}
+.user-email{font-size:10px;color:var(--text3);}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.sidebar-section{padding:8px 0 4px;}
+.sidebar-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:4px 12px 6px;}
+
+.nav-item{
+  display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;
+  font-size:12.5px;color:var(--text2);transition:all .15s;position:relative;
+  border-radius:0;
+}
+.nav-item:hover{background:var(--bg3);color:var(--text1);}
+.nav-item.active{background:var(--bg3);color:var(--text1);}
+.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--blue);}
+.nav-item .ni{font-size:14px;width:18px;flex-shrink:0;}
+.nav-item .arrow{margin-left:auto;font-size:10px;color:var(--text3);transition: transform 0.2s;}
+
+.nav-sub{padding-left:10px; background: rgba(0,0,0,0.1);}
+.nav-sub.hidden{display: none;}
+.nav-sub .nav-item{font-size:12px;padding:5px 12px 5px 25px;}
+.nav-sub .nav-item::before{display:none;}
+.nav-sub .nav-item.active{color:var(--blue);}
+.nav-sub .nav-item .dot{width:5px;height:5px;border-radius:50%;background:var(--text3);flex-shrink:0; margin-right: 5px;}
+.nav-sub .nav-item.active .dot{background:var(--blue);}
+
+/* MAIN AREA */
+.main{flex:1;overflow-y:auto;background:var(--bg1); position: relative;}
+.page{display:none;padding:0;}
+.page.active{display:block;}
+
+/* CONTENT & CARDS (Simplificado para o exemplo) */
+.content{padding:20px 24px;}
+.page-banner{padding:16px 24px; background:linear-gradient(135deg,#1a2040 0%,#1e2d50 100%); border-bottom:1px solid var(--border); display: flex; justify-content: space-between; align-items: center;}
+.pb-title{font-size:18px;font-weight:700;}
+.pb-sub{font-size:12px;color:var(--text2);}
+.card{background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:16px;}
+.btn{padding:8px 16px; border-radius:6px; border:none; cursor:pointer; font-weight:600; font-size:12px;}
+.btn-green{background:var(--green); color:#fff;}
+.btn-blue{background:var(--blue); color:#fff;}
+.btn-ghost{background:transparent; border:1px solid var(--border2); color:var(--text2);}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2); border:1px solid var(--border2); border-radius:12px; width:90%; max-width:500px; padding:20px;}
+.modal-header{display:flex; justify-content:space-between; margin-bottom:20px;}
+.modal-close{cursor:pointer; background:none; border:none; color:#fff; font-size:18px;}
+
+/* TOAST */
+.toast{position:fixed; bottom:20px; right:20px; background:var(--bg3); border:1px solid var(--green); color:var(--green); padding:10px 20px; border-radius:8px; z-index:9999; animation: slideIn 0.3s ease;}
+@keyframes slideIn{from{transform:translateY(20px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo-area">
+    <div class="logo-icon">MG</div>
+    <div class="logo-text">Moraes Gestor</div>
+  </div>
+  <div class="topbar-mid">
+    <span class="panel-badge">Painel #8799</span>
+  </div>
+  <div class="topbar-right">
+    <div class="vencimento-area">Vencimento<br><strong>14/04/2026</strong></div>
+    <div class="user-area">
+      <div class="user-avatar">M</div>
+      <div class="user-info">
+        <div class="user-name">Moraes TV</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="nav-item active" onclick="navigate('dashboard', this)"><span class="ni">🏠</span>Dashboard</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Gerenciamento</div>
+      
+      <div class="nav-item" onclick="toggleSub('sub-clientes', this)">
+        <span class="ni">👤</span>Clientes <span class="arrow">▶</span>
+      </div>
+      <div class="nav-sub hidden" id="sub-clientes">
+        <div class="nav-item" onclick="navigate('clientes-lista', this)"><span class="dot"></span>Listar/Criar</div>
+        <div class="nav-item" onclick="navigate('planos', this)"><span class="dot"></span>Planos</div>
+        <div class="nav-item" onclick="navigate('testes', this)"><span class="dot"></span>🧪 Testes</div>
+      </div>
+
+      <div class="nav-item" onclick="toggleSub('sub-fin', this)">
+        <span class="ni">💲</span>Financeiro <span class="arrow">▶</span>
+      </div>
+      <div class="nav-sub hidden" id="sub-fin">
+        <div class="nav-item" onclick="navigate('fin-visao', this)"><span class="dot"></span>Visão Geral</div>
+        <div class="nav-item" onclick="navigate('fin-relatorios', this)"><span class="dot"></span>Relatórios</div>
+      </div>
+
+      <div class="nav-item" onclick="navigate('conectar-whatsapp', this)"><span class="ni">💚</span>WhatsApp</div>
+      <div class="nav-item" onclick="openModal('modalWOff')"><span class="ni">∞</span>WhatsApp Oficial</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Sistema</div>
+      <div class="nav-item" onclick="navigate('sistema', this)"><span class="ni">⚙️</span>Configurações</div>
+    </div>
+  </div>
+
+  <div class="main" id="mainArea">
+    
+    <div class="page active" id="page-dashboard">
+      <div class="page-banner">
+        <div class="pb-left">
+          <div class="pb-title">Dashboard</div>
+          <div class="pb-sub">Bem-vindo ao Moraes Gestor</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="card">
+          <h3>Resumo Geral</h3>
+          <p>Seus dados de hoje aparecem aqui.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-clientes-lista">
+      <div class="page-banner">
+        <div class="pb-title">Lista de Clientes</div>
+        <button class="btn btn-green" onclick="showToast('Abrindo formulário...')">+ Novo Cliente</button>
+      </div>
+      <div class="content">
+        <div class="card">Nenhum cliente cadastrado ainda.</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-planos">
+      <div class="page-banner">
+        <div class="pb-title">Planos Disponíveis</div>
+      </div>
+      <div class="content">
+        <div class="card">Configure seus planos de assinatura aqui.</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-conectar-whatsapp">
+      <div class="page-banner">
+        <div class="pb-title">Conectar WhatsApp</div>
+      </div>
+      <div class="content">
+        <div class="card" style="text-align: center;">
+          <p>Escaneie o QR Code para conectar.</p>
+          <div style="font-size: 50px; margin: 20px;">📱</div>
+          <button class="btn btn-blue">Gerar QR Code</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-sistema">
+      <div class="page-banner">
+        <div class="pb-title">Configurações do Sistema</div>
+      </div>
+      <div class="content">
+        <div class="card">Ajuste as preferências da sua conta.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalWOff">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>WhatsApp Oficial (API)</h3>
+      <button class="modal-close" onclick="closeModal('modalWOff')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>A integração oficial com a Meta permite envios em massa sem risco de banimento.</p>
+      <br>
+      <button class="btn btn-green" style="width: 100%;">Ativar Agora</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * NAVEGAÇÃO ENTRE PÁGINAS
+ * Esconde todas as divs com classe 'page' e mostra apenas a selecionada.
+ */
+function navigate(pageId, element) {
+    // 1. Seleciona todas as páginas e remove a classe ativa
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(p => p.classList.remove('active'));
+
+    // 2. Busca a página alvo pelo ID (ex: page-dashboard)
+    const targetPage = document.getElementById('page-' + pageId);
+    if (targetPage) {
+        targetPage.classList.add('active');
+    }
+
+    // 3. Gerencia o destaque visual no menu lateral
+    // Remove a classe active de todos os itens do menu
+    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+    
+    // Adiciona ao item que foi clicado
+    if (element) {
+        element.classList.add('active');
+    }
+
+    // 4. Volta o scroll para o topo da área principal
+    document.getElementById('mainArea').scrollTop = 0;
+}
+
+/**
+ * CONTROLE DE SUBMENUS
+ * Abre e fecha as listas de sub-itens e gira a seta.
+ */
+function toggleSub(subMenuId, element) {
+    const subMenu = document.getElementById(subMenuId);
+    const arrow = element.querySelector('.arrow');
+
+    if (subMenu.classList.contains('hidden')) {
+        subMenu.classList.remove('hidden');
+        if (arrow) arrow.style.transform = 'rotate(90deg)';
+    } else {
+        subMenu.classList.add('hidden');
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+    }
+}
+
+/**
+ * MODAIS
+ */
+function openModal(id) {
+    document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+}
+
+/**
+ * NOTIFICAÇÕES (TOAST)
+ */
+function showToast(msg) {
+    const existing = document.querySelector('.toast');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+// Fechar modal ao clicar na parte escura (overlay)
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.classList.remove('open');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
